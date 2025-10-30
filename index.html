@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Days of Offensive Security</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span class="prompt">root@offsec:~#</span> 100 Days Challenge</h1>
+            <p class="subtitle">Master offensive security one day at a time</p>
+        </header>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number" id="completedCount">0</div>
+                <div class="stat-label">Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="currentStreak">0</div>
+                <div class="stat-label">Day Streak</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="progressPercent">0%</div>
+                <div class="stat-label">Progress</div>
+            </div>
+        </div>
+
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="web">Web</button>
+            <button class="filter-btn" data-filter="binary">Binary</button>
+            <button class="filter-btn" data-filter="crypto">Crypto</button>
+            <button class="filter-btn" data-filter="network">Network</button>
+            <button class="filter-btn" data-filter="reverse">Reverse Eng</button>
+            <button class="filter-btn" data-filter="other">Other</button>
+        </div>
+
+        <div class="controls">
+            <button class="btn" id="resetBtn">Reset Progress</button>
+            <button class="btn" id="exportBtn">Export Progress</button>
+        </div>
+
+        <div class="challenges-container" id="challengesContainer">
+            <!-- Challenges will be dynamically loaded here -->
+        </div>
+    </div>
+
+    <script src="challenges.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
