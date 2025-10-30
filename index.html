@@ -3,56 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>100 Days of Offensive Security</title>
+    <title>OSINT Recon Automator</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1><span class="prompt">root@offsec:~#</span> 100 Days Challenge</h1>
-            <p class="subtitle">Master offensive security one day at a time</p>
+            <h1><span class="prompt">root@recon:~#</span> OSINT Recon Automator</h1>
+            <p class="subtitle">Automated Intelligence Gathering for Penetration Testing</p>
         </header>
 
-        <div class="stats-container">
-            <div class="stat-card">
-                <div class="stat-number" id="completedCount">0</div>
-                <div class="stat-label">Completed</div>
+        <div class="target-input-section">
+            <div class="input-group">
+                <label for="targetInput">Target:</label>
+                <input type="text" id="targetInput" placeholder="example.com or info@example.com or @username" />
+                <select id="targetType">
+                    <option value="domain">Domain</option>
+                    <option value="email">Email</option>
+                    <option value="username">Username</option>
+                    <option value="ip">IP Address</option>
+                </select>
+                <button class="btn-primary" id="startScanBtn">Start Reconnaissance</button>
             </div>
-            <div class="stat-card">
-                <div class="stat-number" id="currentStreak">0</div>
-                <div class="stat-label">Day Streak</div>
+        </div>
+
+        <div class="scan-progress" id="scanProgress" style="display: none;">
+            <div class="progress-info">
+                <span id="scanStatus">Initializing...</span>
+                <span id="scanCounter">0/0 modules</span>
             </div>
-            <div class="stat-card">
-                <div class="stat-number" id="progressPercent">0%</div>
-                <div class="stat-label">Progress</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
             </div>
         </div>
 
-        <div class="progress-bar-container">
-            <div class="progress-bar" id="progressBar"></div>
+        <div class="modules-grid" id="modulesGrid">
+            <!-- Domain Intelligence -->
+            <div class="module-card" data-module="domain">
+                <div class="module-header">
+                    <h3>Domain Intelligence</h3>
+                    <span class="module-status" data-status="idle">Idle</span>
+                </div>
+                <div class="module-content">
+                    <ul class="info-list" id="domainResults">
+                        <li class="placeholder">No data collected yet</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- DNS Records -->
+            <div class="module-card" data-module="dns">
+                <div class="module-header">
+                    <h3>DNS Enumeration</h3>
+                    <span class="module-status" data-status="idle">Idle</span>
+                </div>
+                <div class="module-content">
+                    <ul class="info-list" id="dnsResults">
+                        <li class="placeholder">No data collected yet</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Subdomain Discovery -->
+            <div class="module-card" data-module="subdomains">
+                <div class="module-header">
+                    <h3>Subdomain Discovery</h3>
+                    <span class="module-status" data-status="idle">Idle</span>
+                </div>
+                <div class="module-content">
+                    <ul class="info-list" id="subdomainResults">
+                        <li class="placeholder">No data collected yet</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Email Intelligence -->
+            <div class="module-card" data-module="email">
+                <div class="module-header">
+                    <h3>Email Intelligence</h3>
+                    <span class="module-status" data-status="idle">Idle</span>
+                </div>
+                <div class="module-content">
+                    <ul class="info-list" id="emailResults">
+                        <li class="placeholder">No data collected yet</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Technology Stack -->
+            <div class="module-card" data-module="tech">
+                <div class="module-header">
+                    <h3>Technology Detection</h3>
+                    <span class="module-status" data-status="idle">Idle</span>
+                </div>
+                <div class="module-content">
+                    <ul class="info-list" id="techResults">
+                        <li class="placeholder">No data collected yet</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Social Media -->
+            <div class="module-card" data-module="social">
+                <div class="module-header">
+                    <h3>Social Media Presence</h3>
+                    <span class="module-status" data-status="idle">Idle</span>
+                </div>
+                <div class="module-content">
+                    <ul class="info-list" id="socialResults">
+                        <li class="placeholder">No data collected yet</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Data Breaches -->
+            <div class="module-card" data-module="breaches">
+                <div class="module-header">
+                    <h3>Breach Intelligence</h3>
+                    <span class="module-status" data-status="idle">Idle</span>
+                </div>
+                <div class="module-content">
+                    <ul class="info-list" id="breachResults">
+                        <li class="placeholder">No data collected yet</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Public Exposure -->
+            <div class="module-card" data-module="exposure">
+                <div class="module-header">
+                    <h3>Public Exposure</h3>
+                    <span class="module-status" data-status="idle">Idle</span>
+                </div>
+                <div class="module-content">
+                    <ul class="info-list" id="exposureResults">
+                        <li class="placeholder">No data collected yet</li>
+                    </ul>
+                </div>
+            </div>
         </div>
 
-        <div class="filters">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="web">Web</button>
-            <button class="filter-btn" data-filter="binary">Binary</button>
-            <button class="filter-btn" data-filter="crypto">Crypto</button>
-            <button class="filter-btn" data-filter="network">Network</button>
-            <button class="filter-btn" data-filter="reverse">Reverse Eng</button>
-            <button class="filter-btn" data-filter="other">Other</button>
-        </div>
-
-        <div class="controls">
-            <button class="btn" id="resetBtn">Reset Progress</button>
-            <button class="btn" id="exportBtn">Export Progress</button>
-        </div>
-
-        <div class="challenges-container" id="challengesContainer">
-            <!-- Challenges will be dynamically loaded here -->
+        <div class="action-buttons">
+            <button class="btn" id="exportJsonBtn" disabled>Export JSON</button>
+            <button class="btn" id="exportHtmlBtn" disabled>Export HTML Report</button>
+            <button class="btn" id="clearResultsBtn" disabled>Clear Results</button>
         </div>
     </div>
 
-    <script src="challenges.js"></script>
+    <script src="osint-modules.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
